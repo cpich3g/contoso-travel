@@ -1,61 +1,55 @@
 <hlm-toaster />
-<div hlmCard class="w-[1200px] h-full max-h-[1000px] flex flex-col">
-  <div hlmCardHeader class="sticky top-0 z-10 bg-background">
-    <h3
-      hlmCardTitle
-      class="text-center flex justify-between items-center mb-10"
-    >
-      <span>AI Travel Agent Chat</span>
-      <hlm-alert-dialog>
-        <button
-          hlmBtn
-          variant="ghost"
-          size="icon"
-          class="ml-2"
-          title="New Chat"
-          brnAlertDialogTrigger
-        >
-          <ng-icon hlm name="lucideRefreshCw" class="h-4 w-4" />
-        </button>
-        <hlm-alert-dialog-content
-          *brnAlertDialogContent="let ctx"
-          class="w-[400px]"
-        >
-          <hlm-alert-dialog-header>
-            <h3 hlmAlertDialogTitle>Clear chat session?</h3>
-            <p hlmAlertDialogDescription>
-              This will clear all messages from the current chat session and
-              start a new one. This action cannot be undone.
-            </p>
-          </hlm-alert-dialog-header>
+<div class="chat-container w-full max-w-[1200px] h-full flex flex-col bg-transparent">
+  <!-- Hidden header with reset dialog -->
+  <div class="hidden">
+    <hlm-alert-dialog>
+      <button
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        class="ml-2"
+        title="New Chat"
+        brnAlertDialogTrigger
+      >
+        <ng-icon hlm name="lucideRefreshCw" class="h-4 w-4" />
+      </button>
+      <hlm-alert-dialog-content
+        *brnAlertDialogContent="let ctx"
+        class="w-[400px]"
+      >
+        <hlm-alert-dialog-header>
+          <h3 hlmAlertDialogTitle>Clear chat session?</h3>
+          <p hlmAlertDialogDescription>
+            This will clear all messages from the current chat session and
+            start a new one. This action cannot be undone.
+          </p>
+        </hlm-alert-dialog-header>
 
-          <hlm-alert-dialog-footer>
-            <button hlmAlertDialogCancel (click)="cancelReset(ctx)">
-              Cancel
-            </button>
-            <button hlmAlertDialogAction (click)="confirmReset(ctx)">
-              Continue
-            </button>
-          </hlm-alert-dialog-footer>
-        </hlm-alert-dialog-content>
-      </hlm-alert-dialog>
-    </h3>
+        <hlm-alert-dialog-footer>
+          <button hlmAlertDialogCancel (click)="cancelReset(ctx)">
+            Cancel
+          </button>
+          <button hlmAlertDialogAction (click)="confirmReset(ctx)">
+            Continue
+          </button>
+        </hlm-alert-dialog-footer>
+      </hlm-alert-dialog-content>
+    </hlm-alert-dialog>
   </div>
 
   <ng-scrollbar
-    hlmCardContent
     hlm
-    class="flex-1 h-[800px] p-10 overflow-y-auto mb-10"
+    class="flex-1 max-h-[600px] p-6 overflow-y-auto"
   >
     <div class="flex flex-col gap-4">
       @if ((chatService.messagesStream | async)?.length === 0) {
-      <div class="sample-prompts flex flex-row gap-8 justify-center items-stretch mb-8">
+      <div class="sample-prompts flex flex-row gap-6 justify-center items-stretch mb-8 flex-wrap">
         @for(prompt of samplePrompts; track prompt) {
         <div
-          class="sample-card bg-white/80 rounded-2xl shadow-lg p-8 flex flex-col justify-between cursor-pointer border border-transparent hover:border-indigo-400 transition-all w-[340px] min-h-[180px]"
+          class="sample-card cursor-pointer"
           (click)="chatService.userMessage.set(prompt)"
         >
-          <p class="text-gray-700 text-base leading-relaxed line-clamp-5">
+          <p class="sample-card-text">
             {{ prompt }}
           </p>
         </div>
@@ -131,68 +125,71 @@
     <span #eot class="font-mono text-xs"></span>
   </ng-scrollbar>
 
-  <div hlmCardFooter class="flex-col items-start gap-2">
-    <div class="flex gap-2"></div>
-    <div class="flex gap-2 w-full mt-10">
-      <section class="relative flex-1 max-h-[200px]">
-        <hlm-form-field class="flex-col flex w-full h-[200px] border rounded-2xl p-4 ">
-          <textarea
-            hlmInput
-            type="text"
-            class="flex-1 border-0 pt-2 mb-2 w-[95%] overflow-y-auto rounded-xl resize-none "
-            placeholder="Type your message here (Shift + Enter for new line)..."
-            [(ngModel)]="chatService.userMessage"
-            (keyup.enter)="chatService.sendMessage($event)"
-          ></textarea>
-          <hlm-hint class="mr-1 mt-10"></hlm-hint>
-  <footer class="w-full flex justify-center mt-4 mb-2">
-    <span class="text-xs text-gray-500 italic bg-white/70 rounded px-3 py-1 shadow-sm">AI-generated content may be incorrect</span>
-  </footer>
-        </hlm-form-field>
-        <button
-          hlmBtn
-          variant="ghost"
-          class="rounded-full absolute right-2 top-20"
-          [disabled]="
-            chatService.isLoading() || !chatService.userMessage().trim()
-          "
-          (click)="chatService.sendMessage($event)"
-        >
-          <ng-icon hlm size="lg" name="lucideSendHorizontal" />
-        </button>
-        <brn-popover sideOffset="5" class="right-2 top-[-50px] absolute">
-          <button id="edit-profile" variant="ghost" brnPopoverTrigger hlmBtn>
-            <ng-icon hlm size="lg" name="lucideBot" />
-          </button>
-          <div
-            hlmPopoverContent
-            class="w-80 grid gap-4"
-            *brnPopoverContent="let ctx"
+  <!-- Lavender/purple tinted area for input -->
+  <div class="input-area-wrapper">
+    <div class="input-container">
+      <div class="flex gap-2 w-full">
+        <section class="relative flex-1">
+          <hlm-form-field class="input-field">
+            <textarea
+              hlmInput
+              type="text"
+              class="chat-textarea"
+              placeholder="Type your message here (Shift + Enter for new line)..."
+              [(ngModel)]="chatService.userMessage"
+              (keyup.enter)="chatService.sendMessage($event)"
+            ></textarea>
+          </hlm-form-field>
+          <button
+            hlmBtn
+            variant="ghost"
+            class="send-button"
+            [disabled]="
+              chatService.isLoading() || !chatService.userMessage().trim()
+            "
+            (click)="chatService.sendMessage($event)"
           >
-            <div class="space-y-2">
-              <h4 class="font-medium leading-none">Available Agents</h4>
-              <p class="text-sm text-muted-foreground">
-                Choose which agents to use
-              </p>
-            </div>
-            <div class="grid gap-2">
-              @for(tool of chatService.tools(); track tool) {
-              <div class="items-center">
-                <label hlmLabel for="agent-event-{{ tool.id }}">
-                  <hlm-switch
-                    id="agent-event-{{ tool.id }}"
-                    class="mr-2"
-                    [disabled]="!tool.reachable"
-                    [(ngModel)]="tool.selected"
-                  />
-                </label>
-                {{ tool.name }}
+            <ng-icon hlm size="lg" name="lucideSendHorizontal" />
+          </button>
+          <brn-popover sideOffset="5" class="agents-button">
+            <button id="edit-profile" variant="ghost" brnPopoverTrigger hlmBtn>
+              <ng-icon hlm size="lg" name="lucideBot" />
+            </button>
+            <div
+              hlmPopoverContent
+              class="w-80 grid gap-4"
+              *brnPopoverContent="let ctx"
+            >
+              <div class="space-y-2">
+                <h4 class="font-medium leading-none">Available Agents</h4>
+                <p class="text-sm text-muted-foreground">
+                  Choose which agents to use
+                </p>
               </div>
-              }
+              <div class="grid gap-2">
+                @for(tool of chatService.tools(); track tool) {
+                <div class="items-center">
+                  <label hlmLabel for="agent-event-{{ tool.id }}">
+                    <hlm-switch
+                      id="agent-event-{{ tool.id }}"
+                      class="mr-2"
+                      [disabled]="!tool.reachable"
+                      [(ngModel)]="tool.selected"
+                    />
+                  </label>
+                  {{ tool.name }}
+                </div>
+                }
+              </div>
             </div>
-          </div>
-        </brn-popover>
-      </section>
+          </brn-popover>
+        </section>
+      </div>
+    </div>
+    
+    <!-- AI disclaimer -->
+    <div class="ai-disclaimer">
+      <span>AI-generated content may be incorrect</span>
     </div>
   </div>
 </div>

@@ -1,23 +1,38 @@
 
-<main class="min-h-screen flex flex-col items-center justify-center gradient-bg p-0 relative">
+<main class="min-h-screen flex flex-col items-center gradient-bg p-0 relative">
   <div class="fixed top-4 right-4 z-20">
     <app-theme-toggle></app-theme-toggle>
   </div>
   <header class="w-full flex flex-col items-center justify-center pt-12 pb-6 z-10">
-    <div class="flex flex-col items-center">
-      <div class="mb-2">
-        <!-- Logo: use a placeholder SVG for now -->
-        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="32" fill="#E0E7FF"/>
-          <path d="M32 16C24.268 16 18 22.268 18 30C18 39.5 32 56 32 56C32 56 46 39.5 46 30C46 22.268 39.732 16 32 16ZM32 36C28.686 36 26 33.314 26 30C26 26.686 28.686 24 32 24C35.314 24 38 26.686 38 30C38 33.314 35.314 36 32 36Z" fill="#6366F1"/>
+    <div class="flex flex-row items-center gap-4">
+      <div class="logo-circle">
+        <!-- Logo: gradient circle with compass/airplane icon -->
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#7dd3fc;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#c4b5fd;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#f9a8d4;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="38" fill="url(#logoGradient)"/>
+          <!-- Location pin with compass/airplane -->
+          <path d="M40 18C30.059 18 22 26.059 22 36C22 48 40 62 40 62C40 62 58 48 58 36C58 26.059 49.941 18 40 18Z" fill="white" fill-opacity="0.95"/>
+          <!-- Compass/airplane arrow inside the pin -->
+          <path d="M40 28L45 42L40 38L35 42L40 28Z" fill="#1e3a5f" transform="rotate(-45 40 36)"/>
+          <path d="M40 28L45 42L40 38L35 42L40 28Z" fill="#1e3a5f" transform="rotate(45 40 36)"/>
+          <circle cx="40" cy="36" r="3" fill="#1e3a5f"/>
         </svg>
       </div>
-      <h1 class="text-4xl font-extrabold text-gray-800 tracking-tight">WanderWise</h1>
-      <p class="text-lg text-gray-600 font-medium mt-1">Your Smart Travel Companion</p>
+      <div class="flex flex-col">
+        <h1 class="text-5xl font-bold wanderwise-title tracking-tight">WanderWise</h1>
+        <p class="text-xl wanderwise-subtitle font-medium mt-1">Your Smart Travel Companion</p>
+      </div>
     </div>
   </header>
-  <section class="flex-1 flex flex-col items-center justify-center w-full z-10">
+  <section class="flex-1 flex flex-col items-center justify-start w-full z-10">
     <app-chat-conversation></app-chat-conversation>
   </section>
+  <footer class="wanderwise-footer w-full"></footer>
 </main>
 <router-outlet />

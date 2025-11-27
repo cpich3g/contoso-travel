@@ -20,10 +20,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('ai-travel-agents-ui');
   });
 
-  it('should render title', () => {
+  it('should render WanderWise title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, ai-travel-agents-ui');
+    expect(compiled.querySelector('h1')?.textContent).toContain('WanderWise');
   });
 });

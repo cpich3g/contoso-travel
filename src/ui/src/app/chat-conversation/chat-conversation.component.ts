@@ -34,12 +34,6 @@ import {
 } from '@spartan-ng/ui-alertdialog-helm';
 import { HlmBadgeDirective } from '@spartan-ng/ui-badge-helm';
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import {
-  HlmCardContentDirective,
-  HlmCardFooterDirective,
-  HlmCardHeaderDirective,
-  HlmCardTitleDirective,
-} from '@spartan-ng/ui-card-helm';
 import { HlmToasterComponent } from '@spartan-ng/ui-sonner-helm';
 
 import {
@@ -101,10 +95,6 @@ Budget: 5000 euros.`;
     HlmButtonDirective,
     HlmInputDirective,
     HlmFormFieldModule,
-    HlmCardHeaderDirective,
-    HlmCardContentDirective,
-    HlmCardFooterDirective,
-    HlmCardTitleDirective,
     HlmScrollAreaDirective,
     HlmIconDirective,
     HlmBadgeDirective,
